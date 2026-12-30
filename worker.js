@@ -171,7 +171,7 @@ const ECHO = { c2coff: 'disableCnTwTranslation', googlehost: 'googleHost' };
 export async function search({ p, key, send = fetch }) {
   const [company, c] = Object.entries(COMPANIES).find(([, x]) => x.keys.test(key)) ?? [], began = Date.now(), used = new Set(['num', 'start', 'searchType', 'siteSearchFilter']);
   if (!c) throw new Failure(401, 'API key not valid. Put your Serper or Firecrawl API key where the Google key was.');
-  const num = Number(p.get('num') || 10), start = Number(p.get('start') || 1), image = p.get('searchType')?.toLowerCase() === 'image';
+  const num = Number(p.get('num') || 10), start = p.get('start') === '0' ? 1 : Number(p.get('start') || 1), image = p.get('searchType')?.toLowerCase() === 'image';
   if (!Number.isInteger(num) || num < 1 || num > 10 || !Number.isInteger(start) || start < 1 || start + num > 101) throw new Failure(400, 'Request contains an invalid argument.');
   const q = words(p, used); if (!p.get('q')?.trim() && !q) throw new Failure(400, 'Request contains an invalid argument.');
   if (image) p.set('searchType', 'image');

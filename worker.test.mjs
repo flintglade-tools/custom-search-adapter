@@ -29,6 +29,10 @@ test('a web search has the fields Google sent', async () => {
   assert.equal(s.seen[0].headers['X-API-KEY'], K);
   assert.ok(!r.text.includes(K));
 });
+test('start=0, which Semantic Kernel sends for the first page, is the first page', async () => {
+  const s = stand({ [SERPER]: { organic: organic(10) } });
+  assert.equal((await s.get(`/customsearch/v1?key=${K}&q=a&num=4&start=0`)).json.queries.request[0].startIndex, 1);
+});
 test('a start between pages takes the end of one and the beginning of the next', async () => {
   const s = stand({ [SERPER]: ({ body }) => ({ organic: organic(body.page === 1 ? 7 : 10, body.page * 100) }) });
   const r = await s.get(`/customsearch/v1?key=${K}&q=a&start=6&num=10`);
@@ -84,7 +88,7 @@ test('errors have Google\'s shape', async () => {
   for (const other of ['AIzaSyA', 'tvly-1', 'B'.repeat(24)]) assert.equal((await s.get(`/customsearch/v1?key=${other}&q=a`)).status, 400);
   assert.equal(s.seen.length, 1, 'a key that is neither company\'s is sent nowhere');
   assert.equal((await s.get('/customsearch/v1?q=a')).json.error.code, 400);
-  for (const x of ['num=11', 'start=0', 'start=95', 'num=x']) assert.equal((await s.get(`/customsearch/v1?key=${K}&q=a&${x}`)).json.error.status, 'INVALID_ARGUMENT');
+  for (const x of ['num=11', 'start=-1', 'start=95', 'num=x']) assert.equal((await s.get(`/customsearch/v1?key=${K}&q=a&${x}`)).json.error.status, 'INVALID_ARGUMENT');
   assert.equal((await stand({ [SERPER]: () => Response.json({ message: 'Not enough credits' }, { status: 400 }) }).get(`/customsearch/v1?key=${K}&q=a`)).status, 429);
   assert.equal((await s.get('/other')).status, 404);
 });
