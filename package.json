@@ -1,0 +1,10 @@
+{
+  "name": "custom-search-adapter",
+  "version": "1.0.0",
+  "description": "Google's Custom Search JSON API request, answered by Serper or Firecrawl with your own key",
+  "license": "MIT",
+  "type": "module",
+  "main": "worker.js",
+  "repository": "github:flintglade-tools/custom-search-adapter",
+  "scripts": { "start": "node serve.mjs", "test": "node --test" }
+}
