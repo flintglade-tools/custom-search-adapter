@@ -1,6 +1,6 @@
 # Custom Search adapter
 
-Google's Custom Search JSON API, `googleapis.com/customsearch/v1`, [ends on January 1, 2027](https://developers.google.com/custom-search/v1/overview). This takes the same request and returns the same JSON, with [Serper](https://serper.dev/) or [Firecrawl](https://www.firecrawl.dev/) doing the search on your own key.
+Google's Custom Search JSON API, `googleapis.com/customsearch/v1`, [ends on January 1, 2027](https://developers.google.com/custom-search/v1/overview). This takes the same request and returns the same JSON, with [Serper](https://serper.dev/) or [Firecrawl](https://firecrawl.link/zach-beville-flintglade) (affiliate link) doing the search on your own key. Firecrawl pays us a share if you buy a plan after using that link, and takes 10% off your first payment. Serper pays us nothing.
 
 ```python
 from googleapiclient.discovery import build
